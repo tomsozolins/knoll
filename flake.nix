@@ -1,4 +1,6 @@
 {
+  description = "Command-line tool for configuring macOS displays (tomsozolins fork)";
+
   inputs = {
     crane.url = "github:ipetkov/crane";
 
@@ -175,7 +177,7 @@
         # rust-analyzer stay aligned across local development and Nix builds.
         stableToolchain = fenixPkgs.fromToolchainFile {
           file = ./rust-toolchain.toml;
-          sha256 = "11c20cr8irfg63j6mj5yl32s5qbs4z4qbfa0ibvrj9nqw480dxcs";
+          sha256 = "sha256-W3A3rtdDaQW5yOvFr5JVTfngRUCKKUqPCPIW/3aH0nM=";
         };
 
         # Branch coverage currently needs nightly rustc's unstable coverage
@@ -214,6 +216,15 @@
 
         knoll = craneLib.buildPackage (commonArgs // {
           inherit cargoArtifacts;
+          # These two tests apply a display configuration to the Mac that builds the package.
+          cargoTestExtraArgs = "-- --skip test_real_default --skip test_real_daemon";
+          meta = {
+            description = "Command-line tool for configuring macOS displays";
+            homepage = "https://github.com/tomsozolins/knoll";
+            license = pkgs.lib.licenses.mit;
+            mainProgram = "knoll";
+            platforms = pkgs.lib.platforms.darwin;
+          };
         });
 
         coverage = craneLibNightly.cargoLlvmCov (commonArgs // {
@@ -237,14 +248,20 @@
           meta.description = "Configure macOS displays";
         };
 
-        devShells = {
+        devShells = let
+          shellHook = ''
+            export CARGO_HOME="$PWD/.cargo-home"
+          '';
+        in {
           default = craneLib.devShell {
+            inherit shellHook;
             checks = {
               inherit knoll;
             };
           };
 
           coverage = craneLibNightly.devShell {
+            inherit shellHook;
             packages = [
               cargo-llvm-cov
             ];
