@@ -315,7 +315,7 @@ fn test_invalid_json_format() {
 fn test_input_file_not_found() {
     // Use a path that should not exist.
     // Create a random file suffix.
-    use rand::Rng;
+    use rand::RngExt;
     let random_suffix: String = rand::rng()
         .sample_iter(&rand::distr::Alphanumeric)
         .take(5)
