@@ -177,7 +177,7 @@
         # rust-analyzer stay aligned across local development and Nix builds.
         stableToolchain = fenixPkgs.fromToolchainFile {
           file = ./rust-toolchain.toml;
-          sha256 = "sha256-W3A3rtdDaQW5yOvFr5JVTfngRUCKKUqPCPIW/3aH0nM=";
+          sha256 = "sha256-t1CsQqHaN+T3yycrJ5JtzP14MqXFAuxXBqS7nG4fRB8=";
         };
 
         # Branch coverage currently needs nightly rustc's unstable coverage

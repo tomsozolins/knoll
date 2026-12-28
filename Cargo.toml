@@ -7,7 +7,7 @@ edition = "2024"
 license = "MIT"
 repository = "https://github.com/gawashburn/knoll"
 categories = ["command-line-utilities"]
-rust-version = "1.100.1"
+rust-version = "1.101.0"
 
 [dev-dependencies]
 rand = "0.10"
